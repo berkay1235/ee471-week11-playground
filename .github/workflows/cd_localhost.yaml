@@ -1,0 +1,35 @@
+name: CD Localhost
+
+on:
+  workflow_run:
+    workflows: ["CI Semantic Versioning"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: self-hosted
+    steps:
+      - name: Pull latest code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install dependencies
+        run: |
+          python3 -m venv "$HOME/ee471-deploy-venv"
+          "$HOME/ee471-deploy-venv/bin/pip" install -r requirements.txt
+
+      - name: Apply migrations
+        run: '"$HOME/ee471-deploy-venv/bin/python" manage.py migrate'
+
+      - name: Stop previous instance
+        run: pkill -f "manage.py runserver" || true
+
+      - name: Start new version on localhost:8000
+        run: |
+          export RUNNER_TRACKING_ID=""
+          nohup "$HOME/ee471-deploy-venv/bin/python" manage.py runserver 8000 > "$HOME/ee471-deploy.log" 2>&1 &
+          sleep 5
+          curl -sf http://localhost:8000/polls/ > /dev/null && echo "App is up on localhost:8000"
