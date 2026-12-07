@@ -1,2 +1,2 @@
-<!-- This is a feature update -->
+<!-- This is a major (breaking change) update -->
 # ee471-week11-playground
