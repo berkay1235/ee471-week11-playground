@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install ruff and pre-commit
-        run: pip install ruff pre-commit
+        run: pip install ruff==0.14.0 pre-commit
 
       - name: Ruff lint check
         run: ruff check .
