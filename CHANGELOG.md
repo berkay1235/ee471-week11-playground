@@ -1,3 +1,15 @@
+# [2.0.0](https://github.com/berkay1235/ee471-week11-playground/compare/v1.1.0...v2.0.0) (2026-12-07)
+
+
+### Features
+
+* Readme file changed major. ([9cd8d5a](https://github.com/berkay1235/ee471-week11-playground/commit/9cd8d5a2444cda6ffa14bc1ba808a244365b6c3f))
+
+
+### BREAKING CHANGES
+
+* Readme file changed major.
+
 # [1.1.0](https://github.com/berkay1235/ee471-week11-playground/compare/v1.0.0...v1.1.0) (2026-12-07)
 
 
